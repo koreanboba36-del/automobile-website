@@ -1,0 +1,211 @@
+automobile-website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoWorld | Automobiles</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header, footer { background: #333; color: white; text-align: center; padding: 1rem; }
+    nav { background: #444; padding: 0.5rem; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; }
+    .container { padding: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .slideshow-container { position: relative; max-width: 100%; height: 250px; overflow: hidden; }
+    .slideshow-container img { width: 100%; height: 250px; object-fit: cover; display: none; }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 8px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      user-select: none;
+    }
+    .next { right: 0; }
+    .prev { left: 0; }
+    .card-content { padding: 1rem; }
+    form { display: flex; flex-direction: column; max-width: 400px; margin: auto; }
+    form input, form textarea { margin-bottom: 1rem; padding: 0.5rem; }
+    form button { padding: 0.7rem; background: #333; color: white; border: none; cursor: pointer; }
+    footer a { color: #ddd; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AutoWorld</h1>
+    <p>Your trusted automobile showcase</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#cars">Cars</a>
+    <a href="#bikes">Bikes</a>
+    <a href="#trucks">Trucks</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container" id="home">
+    <h2>Welcome to AutoWorld</h2>
+    <p>Explore different types of automobiles with updated prices. Cars, Bikes, Trucks — all in one place!</p>
+    <input type="text" id="searchBar" placeholder="Search automobiles..." style="width:100%; padding:0.7rem; margin-top:1rem;">
+  </div>
+
+  <!-- Cars -->
+  <div class="container" id="cars">
+    <h2>Cars</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="slideshow-container">
+          <img src="https://images.unsplash.com/photo-1623005367439-5c298f3f1e5d?auto=format&fit=crop&w=800&q=80" alt="Honda Civic front view" class="mySlides honda">
+          <img src="https://images.unsplash.com/photo-1597009510293-f85f1e4ad949?auto=format&fit=crop&w=800&q=80" alt="Honda Civic side view" class="mySlides honda">
+          <a class="prev" onclick="plusSlides(-1, 'honda')">❮</a>
+          <a class="next" onclick="plusSlides(1, 'honda')">❯</a>
+        </div>
+        <div class="card-content">
+          <h3>Honda Civic</h3>
+          <p>Price: $25,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="slideshow-container">
+          <img src="https://images.unsplash.com/photo-1620891549028-f0ff7f5b4d1c?auto=format&fit=crop&w=800&q=80" alt="BMW X5 front view" class="mySlides bmw">
+          <img src="https://images.unsplash.com/photo-1617817190070-0c5db7c2f90c?auto=format&fit=crop&w=800&q=80" alt="BMW X5 side view" class="mySlides bmw">
+          <a class="prev" onclick="plusSlides(-1, 'bmw')">❮</a>
+          <a class="next" onclick="plusSlides(1, 'bmw')">❯</a>
+        </div>
+        <div class="card-content">
+          <h3>BMW X5</h3>
+          <p>Price: $70,000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bikes -->
+  <div class="container" id="bikes">
+    <h2>Bikes</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="slideshow-container">
+          <img src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0641?auto=format&fit=crop&w=800&q=80" alt="Yamaha R15 front view" class="mySlides yamaha">
+          <img src="https://images.unsplash.com/photo-1601382653560-b9f82f57c8be?auto=format&fit=crop&w=800&q=80" alt="Yamaha R15 racing view" class="mySlides yamaha">
+          <a class="prev" onclick="plusSlides(-1, 'yamaha')">❮</a>
+          <a class="next" onclick="plusSlides(1, 'yamaha')">❯</a>
+        </div>
+        <div class="card-content">
+          <h3>Yamaha R15</h3>
+          <p>Price: $3,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="slideshow-container">
+          <img src="https://images.unsplash.com/photo-1623005298581-f47e81f2c3b3?auto=format&fit=crop&w=800&q=80" alt="Ducati Monster parked" class="mySlides ducati">
+          <img src="https://images.unsplash.com/photo-1597009511503-7d5d2c2c932a?auto=format&fit=crop&w=800&q=80" alt="Ducati Monster side view" class="mySlides ducati">
+          <a class="prev" onclick="plusSlides(-1, 'ducati')">❮</a>
+          <a class="next" onclick="plusSlides(1, 'ducati')">❯</a>
+        </div>
+        <div class="card-content">
+          <h3>Ducati Monster</h3>
+          <p>Price: $11,000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trucks -->
+  <div class="container" id="trucks">
+    <h2>Trucks</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="slideshow-container">
+          <img src="https://images.unsplash.com/photo-1603386329225-868f8d57d3b9?auto=format&fit=crop&w=800&q=80" alt="Ford F-150 front view" class="mySlides ford">
+          <img src="https://images.unsplash.com/photo-1597009511797-13e8c5f7f379?auto=format&fit=crop&w=800&q=80" alt="Ford F-150 off-road" class="mySlides ford">
+          <a class="prev" onclick="plusSlides(-1, 'ford')">❮</a>
+          <a class="next" onclick="plusSlides(1, 'ford')">❯</a>
+        </div>
+        <div class="card-content">
+          <h3>Ford F-150</h3>
+          <p>Price: $28,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="slideshow-container">
+          <img src="https://images.unsplash.com/photo-1623005410335-82c3b7b7a66a?auto=format&fit=crop&w=800&q=80" alt="Toyota Hilux front view" class="mySlides hilux">
+          <img src="https://images.unsplash.com/photo-1601924582971-c98a7a5e5c7b?auto=format&fit=crop&w=800&q=80" alt="Toyota Hilux in desert" class="mySlides hilux">
+          <a class="prev" onclick="plusSlides(-1, 'hilux')">❮</a>
+          <a class="next" onclick="plusSlides(1, 'hilux')">❯</a>
+        </div>
+        <div class="card-content">
+          <h3>Toyota Hilux</h3>
+          <p>Price: $35,000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="container" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p>Email: contact@autoworld.com | Phone: +123 456 7890</p>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 AutoWorld. All Rights Reserved.</p>
+    <a href="#">Facebook</a> |
+    <a href="#">Twitter</a> |
+    <a href="#">Instagram</a>
+  </footer>
+
+  <script>
+    const slideIndices = {};
+
+    function showSlides(n, group) {
+      let slides = document.getElementsByClassName(group);
+      if (!slideIndices[group]) slideIndices[group] = 1;
+      if (n > slides.length) { slideIndices[group] = 1; }
+      if (n < 1) { slideIndices[group] = slides.length; }
+      for (let i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+      slides[slideIndices[group]-1].style.display = "block";
+    }
+
+    function plusSlides(n, group) {
+      showSlides(slideIndices[group] += n, group);
+    }
+
+    // Initialize all slideshows
+    ["honda","bmw","yamaha","ducati","ford","hilux"].forEach(group => showSlides(1, group));
+
+    // Search functionality
+    document.getElementById("searchBar").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        let text = card.textContent.toLowerCase();
+        card.style.display = text.includes(filter) ? "block" : "none";
+      });
+    });
+  </script>
+
+  <!-- Google Analytics (placeholder) -->
+  <script>
+    // Replace with your Google Analytics code
+    console.log("Analytics initialized");
+  </script>
+</body>
+</html>
